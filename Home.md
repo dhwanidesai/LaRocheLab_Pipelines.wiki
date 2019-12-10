@@ -1,4 +1,5 @@
 Welcome to the LaRocheLab_Pipelines wiki!
+
 This is a resource modified from the Microbiome Helper repository that contains several resources to help researchers working with microbial sequencing data. Included here are workflows or standard operating procedures (SOPs) for analyzing 16S/18S rRNA and metagenomic data. The workflows are based on a series of scripts that help process and automate various microbiome and metagenomic bioinformatic tools.
 
 The Microbiome Helper workflows have been modified for use by the LaRoche Lab for processing amplicon (16S,18S and nifH) and metagenomic data and some additional scripts have been included.
