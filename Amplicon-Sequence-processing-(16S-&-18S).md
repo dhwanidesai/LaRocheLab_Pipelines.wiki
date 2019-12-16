@@ -18,28 +18,32 @@ You can format the metadata file (which is in a compatible format to the QIIME 1
 This can be done like so (for example if your file is called metadata.txt and is found in the folder /home/user):
 
 `METADATA="/home/user/metadata.txt"`
+
 ### 1.2 Set number of cores
 Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the NCORES variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
 
 `NCORES=1`
+
 ### 1.3 Inspect read quality
 Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. QIIME 2 comes with a plugin for visualizing read quality, which we will use at a later step. However, when dealing with raw reads the easiest method to use is a combination of FASTQC and MultiQC. Note that these tools are not packaged with QIIME 2 so you will need to install them separately.
 
 This is an important step for identifying outlier samples with especially low quality, read sizes, read depth, and other metrics.
 
 You can run FASTQC with this command (after creating the output directory).
-
-`mkdir fastqc_out`
-`fastqc -t $NCORES raw_data/*.fastq.gz -o fastqc_out`
+```
+mkdir fastqc_out`
+fastqc -t $NCORES raw_data/*.fastq.gz -o fastqc_out
+```
 
 If you receive the error Value "FASTQ" invalid for option threads (number expected) (where "FASTQ" is an input filename) then make sure you have defined the NCORES variable correctly and re-run the command.
 
 FASTQC generates a report for each individual file. To aggregate the summary files into a single report we can run MultiQC with these commands (including entering and leaving the FASTQC output directory):
 
-`cd fastqc_out`
-`multiqc .`
-`cd ..`
-
+```
+cd fastqc_out
+multiqc .
+cd ..
+```
 The full report is found within multiqc_report.html in the FASTQC output directory. You can view this report in a web-browser on your local computer. The most important reason to visualize this report is to ensure that your samples are of high-quality (based largely on whether the per-base quality is >30 across most of the reads) and that there are no outlier samples.
 
 1.4 Activate QIIME 2 conda environment
