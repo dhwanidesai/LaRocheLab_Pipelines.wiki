@@ -63,22 +63,26 @@ parallel --link --jobs $NCORES 'cutadapt --pair-filter any --no-indels --discard
 If using 16S V4/V5 primers, use these options in the above command:
 > 
    -g GTGYCAGCMGCCGCGGTAA
+
    -G CCGYCAATTYMTTTRAGTTT
 >
 If using 16S V6/V8 Archaeal primers, use these options in the above command:
 >
    -g TYAATYGGANTCAACRCC
+
    -G CRGTGWGTRCAAGGRGCA
 >
 
 If using 18S V4 primers, use these options in the above command:
 >
    -g CYGCGGTAATTCCAGCTC
+
    -G AYGGTATCTRATCRTCTTYG
 >
 If using Fungal ITS2 primers, use these options in the above command:
 >
    -g GTGAATCATCGAATCTTTGAA
+
    -G TCCTCCGCTTATTGATATGC
 >
 
