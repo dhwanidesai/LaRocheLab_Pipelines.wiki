@@ -86,6 +86,30 @@ If using Fungal ITS2 primers, use these options in the above command:
    -G TCCTCCGCTTATTGATATGC
 >
 
-Parse the cutadapt logfiles to generate a summary of the cutadapt run
 
-`parse_cutadapt_logs.py -i primer_trimmed_fastqs/*log.txt`
+Finally, parse the cutadapt logfiles to generate a summary of the cutadapt run and remove the intermediate cutadapt logfiles:
+```
+parse_cutadapt_logs.py -i primer_trimmed_fastqs/*log.txt
+rm primer_trimmed_fastqs/*log.txt
+```
+
+### 1.6 Stitch the forward and reverse primer-trimmed reads 
+You can do the stitching here, or leave it for now and proceed with the unstitched reads. You can join them later with vsearch as part of the Deblur protocol.
+
+Use pear to stitch together reads before importing:
+
+`run_pear.pl -p 24 -o stitched_reads primer_trimmed_fastqs/*`
+
+Remove discarded and unassembled files
+
+`rm stitched_reads/*.discarded.fastq stitched_reads/*.unassembled.*`
+
+### 1.7 Import primer trimmed FASTQs as QIIME2 artifact
+To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA).
+
+We use a manifest file containing a list and location of the primer trimmed files to import the sequences into Qiime as a Qiime2 artifact. To generate the manifest file we will use a script called `create_manifest_metadata_Q2.pl` as follows:
+
+First create a text file containing a list of the input files
+`ls $PWD/stitched_reads/*.fastq > stitched_reads.list`
+
+ 
