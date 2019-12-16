@@ -51,3 +51,33 @@ You should run the rest of the workflow in a conda environment, which makes sure
 
 `conda activate qiime2-2019.7`
 
+### 1.5 Trim the primer sequences with cutadapt
+
+Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the cutadapt program (NOTE:- This is different than the cutadapt Qiime2 plugin mentioned on the Microbiome Helper Wiki - https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2019.7)#16-trim-primers-with-cutadapt). You can use the GNU::Parallel utility to parallelize this step. We will first make a directory to store the primer-trimmed sequences. The primers in the command below correspond to the 16S V6-V8 region (Bacteria-specific primer set). If you are using other primer sets, chose the correct set from the list below.
+
+```
+mkdir primer_trimmed_fastqs
+parallel --link --jobs $NCORES 'cutadapt --pair-filter any --no-indels --discard-untrimmed -g ACGCGHNRAACCTTACC -G ACGGGCRGTGWGTRCAA -o primer_trimmed_fastqs/{1/} -p primer_trimmed_fastqs/{2/} {1} {2} > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' ::: raw_data/*_R1_*.fastq.gz ::: raw_data/*_R2_*.fastq.gz
+```
+
+If using 16S V4/V5 primers, use these options in the above command:
+> 
+   -g GTGYCAGCMGCCGCGGTAA \
+   -G CCGYCAATTYMTTTRAGTTT \
+>
+If using 16S V6/V8 Archaeal primers, use these options in the above command:
+>
+   -g TYAATYGGANTCAACRCC \
+   -G CRGTGWGTRCAAGGRGCA \
+>
+
+If using 18S V4 primers, use these options in the above command:
+>
+   -g CYGCGGTAATTCCAGCTC \
+   -G AYGGTATCTRATCRTCTTYG \
+>
+If using Fungal ITS2 primers, use these options in the above command:
+>
+   --p-front-f GTGAATCATCGAATCTTTGAA \
+   --p-front-r TCCTCCGCTTATTGATATGC \
+>
