@@ -46,7 +46,8 @@ cd ..
 ```
 The full report is found within multiqc_report.html in the FASTQC output directory. You can view this report in a web-browser on your local computer. The most important reason to visualize this report is to ensure that your samples are of high-quality (based largely on whether the per-base quality is >30 across most of the reads) and that there are no outlier samples.
 
-1.4 Activate QIIME 2 conda environment
+### 1.4 Activate QIIME 2 conda environment
 You should run the rest of the workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command (you may need to swap in source for conda if you get an error):
 
-conda activate qiime2-2019.7
+`conda activate qiime2-2019.7`
+
