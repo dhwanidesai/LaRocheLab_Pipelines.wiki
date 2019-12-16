@@ -62,22 +62,26 @@ parallel --link --jobs $NCORES 'cutadapt --pair-filter any --no-indels --discard
 
 If using 16S V4/V5 primers, use these options in the above command:
 > 
-   -g GTGYCAGCMGCCGCGGTAA \
-   -G CCGYCAATTYMTTTRAGTTT \
+   -g GTGYCAGCMGCCGCGGTAA
+   -G CCGYCAATTYMTTTRAGTTT
 >
 If using 16S V6/V8 Archaeal primers, use these options in the above command:
 >
-   -g TYAATYGGANTCAACRCC \
-   -G CRGTGWGTRCAAGGRGCA \
+   -g TYAATYGGANTCAACRCC
+   -G CRGTGWGTRCAAGGRGCA
 >
 
 If using 18S V4 primers, use these options in the above command:
 >
-   -g CYGCGGTAATTCCAGCTC \
-   -G AYGGTATCTRATCRTCTTYG \
+   -g CYGCGGTAATTCCAGCTC
+   -G AYGGTATCTRATCRTCTTYG
 >
 If using Fungal ITS2 primers, use these options in the above command:
 >
-   --p-front-f GTGAATCATCGAATCTTTGAA \
-   --p-front-r TCCTCCGCTTATTGATATGC \
+   -g GTGAATCATCGAATCTTTGAA
+   -G TCCTCCGCTTATTGATATGC
 >
+
+Parse the cutadapt logfiles to generate a summary of the cutadapt run
+
+`parse_cutadapt_logs.py -i primer_trimmed_fastqs/*log.txt`
