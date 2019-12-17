@@ -32,6 +32,7 @@ This is an important step for identifying outlier samples with especially low qu
 You can run FASTQC with this command (after creating the output directory).
 ```
 mkdir fastqc_out`
+
 fastqc -t $NCORES raw_data/*.fastq.gz -o fastqc_out
 ```
 
@@ -41,7 +42,9 @@ FASTQC generates a report for each individual file. To aggregate the summary fil
 
 ```
 cd fastqc_out
+
 multiqc .
+
 cd ..
 ```
 The full report is found within multiqc_report.html in the FASTQC output directory. You can view this report in a web-browser on your local computer. The most important reason to visualize this report is to ensure that your samples are of high-quality (based largely on whether the per-base quality is >30 across most of the reads) and that there are no outlier samples.
@@ -57,6 +60,7 @@ Screen out reads that do not begin with primer sequence and remove primer sequen
 
 ```
 mkdir primer_trimmed_fastqs
+
 parallel --link --jobs $NCORES 'cutadapt --pair-filter any --no-indels --discard-untrimmed -g ACGCGHNRAACCTTACC -G ACGGGCRGTGWGTRCAA -o primer_trimmed_fastqs/{1/} -p primer_trimmed_fastqs/{2/} {1} {2} > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' ::: raw_data/*_R1_*.fastq.gz ::: raw_data/*_R2_*.fastq.gz
 ```
 
@@ -90,6 +94,7 @@ If using Fungal ITS2 primers, use these options in the above command:
 Finally, parse the cutadapt logfiles to generate a summary of the cutadapt run and remove the intermediate cutadapt logfiles:
 ```
 parse_cutadapt_logs.py -i primer_trimmed_fastqs/*log.txt
+
 rm primer_trimmed_fastqs/*log.txt
 ```
 
@@ -113,6 +118,7 @@ First create a text file containing a list of the input files and then run the s
 
 ```
 ls $PWD/stitched_reads/*.fastq > stitched_reads.list
+
 create_manifest_metadata_Q2.pl --listfile stitched_reads.list --paired N --metadata N --prefix test
 ```
 
@@ -120,7 +126,13 @@ You can also use this script to create a manifest file for non-stitched reads
 
 ```
 ls $PWD/primer_trimmed_fastqs/*.fastq.gz > primer_trimmed_fastqs.list
+
 create_manifest_metadata_Q2.pl --paired Y --metadata N --listfile primer_trimmed_fastqs.list
 ```
 
- 
+Now you can import the sequences (either stitched or non-stitched) into Qiime2 and sotre it as an aritfact in a directory called reads_qza:
+
+```
+mkdir reads_qza
+qiime tools import --type SampleData[JoinedSequencesWithQuality] --input-path test-manifest.csv --output-path reads_qza/reads_trimmed_joined.qza --input-format SingleEndFastqManifestPhred33
+```
