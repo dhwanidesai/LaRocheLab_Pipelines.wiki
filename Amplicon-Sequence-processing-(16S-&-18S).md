@@ -134,5 +134,91 @@ Now you can import the sequences (either stitched or non-stitched) into Qiime2 a
 
 ```
 mkdir reads_qza
+
 qiime tools import --type SampleData[JoinedSequencesWithQuality] --input-path test-manifest.csv --output-path reads_qza/reads_trimmed_joined.qza --input-format SingleEndFastqManifestPhred33
+```
+
+### 1.8 Summarize trimmed FASTQs
+You can run the demux summarize command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step.
+
+`qiime demux summarize --i-data reads_qza/reads_trimmed.qza --o-visualization reads_qza/reads_trimmed_summary.qzv`
+Note that we gave the output file above the extension .qzv since this a special type of artifact file - a visualization. You can look at the visualization by uploading the file to the QIIME2 view website and clicking on the Interactive Quality Plot tab at the top of the page
+
+## 2. Denoising the reads into amplicon sequence variants
+At this stage the main 2 pipelines you can use are based on either deblur or DADA2. Below we will describe the commands for running deblur. See here if you are interested in running DADA2.
+
+### 2.1 Join paired-end reads
+** unnecessary if already stitched with pear (vsearch loses a LOT of data)
+
+Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with VSEARCH as follows.
+
+Note:-  that this command is more stringent than other approaches like PEAR when joining reads. If a low proportion of reads are joined at this step then one solution would be to export the data from QIIME2, run PEAR (see the run_pear.pl script that is part of this repository), and then re-import your data
+
+`qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza --o-joined-sequences reads_qza/reads_trimmed_joined.qza --verbose --p-allowmergestagger`
+
+### 2.2 Filter out low-quality reads
+This command will filter out low-quality reads based on the default options.
+
+`qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza --o-filter-stats reads_qza/filt_stats.qza --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza`
+
+It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or quality-filtering steps above:
+
+`qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv`
+
+### 2.3 Running deblur
+
+Run the deblur workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set --p-min-reads 1, and is for 16S sequences only. 
+
+For other amplicon regions, you can either use the denoise-other option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
+
+Note that you will need to trim all sequences to the same length with the --p-trim-length option if you get an error. In order to determine the correct length to trim down to, take a look at the summary visualization generated above in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option --p-trim-length in place of the place-holder "X" below and rerun the command. 
+
+Note:- If are planning to use the data for annotating Chloroplast and Cyanobacterial sequences choose a trim length of around 380. 
+
+```
+qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza --p-trim-length X --p-sample-stats --p-jobs-to-start $NCORES --p-min-reads 1 --output-dir deblur_output
+```
+
+When running 18S and ITS data with deblur you will need to specify custom reference files. on our workstation these files are as follows:
+
+For 18S:
+`/home/larochelabdhwani1/databases/gb203_pr2_all_10_28_99p_clean.fasta`
+
+For ITS:
+`/home/larochelabdhwani1/databases/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.fasta`
+
+For the 18S version (note the first command imports the deblur database and only needs to be run once on your system):
+
+```
+qiime tools import \
+   --input-path /home/larochelabdhwani1/databases/gb203_pr2_all_10_28_99p_clean.fasta \
+   --output-path /home/larochelabdhwani1/databases/gb203_pr2_all_10_28_99p_clean.qza \
+   --type 'FeatureData[Sequence]'
+
+qiime deblur denoise-other \
+   --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
+   --i-reference-seqs /home/larochelabdhwani1/databases/gb203_pr2_all_10_28_99p_clean.qza \
+    --p-trim-length X \
+   --p-sample-stats \
+   --p-jobs-to-start $NCORES \
+   --p-min-reads 1 \
+   --output-dir deblur_output
+```
+
+For the ITS version (note the first command imports the deblur database and only needs to be run once on your system):
+
+```
+qiime tools import \
+   --input-path /home/larochelabdhwani1/databases/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.fasta \
+   --output-path /home/larochelabdhwani1/databases/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.qza \
+   --type 'FeatureData[Sequence]'
+
+qiime deblur denoise-other \
+   --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
+   --i-reference-seqs /home/larochelabdhwani1/databases/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.qza \
+   --p-trim-length X \
+   --p-sample-stats \
+   --p-jobs-to-start $NCORES \
+   --p-min-reads 1 \
+   --output-dir deblur_output
 ```
