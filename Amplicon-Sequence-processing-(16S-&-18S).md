@@ -109,7 +109,18 @@ To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of 
 
 We use a manifest file containing a list and location of the primer trimmed files to import the sequences into Qiime as a Qiime2 artifact. To generate the manifest file we will use a script called `create_manifest_metadata_Q2.pl` as follows:
 
-First create a text file containing a list of the input files
-`ls $PWD/stitched_reads/*.fastq > stitched_reads.list`
+First create a text file containing a list of the input files and then run the script to generate a manifest file:
+
+```
+ls $PWD/stitched_reads/*.fastq > stitched_reads.list
+create_manifest_metadata_Q2.pl --listfile stitched_reads.list --paired N --metadata N --prefix test
+```
+
+You can also use this script to create a manifest file for non-stitched reads
+
+```
+ls $PWD/primer_trimmed_fastqs/*.fastq.gz > primer_trimmed_fastqs.list
+create_manifest_metadata_Q2.pl --paired Y --metadata N --listfile primer_trimmed_fastqs.list
+```
 
  
