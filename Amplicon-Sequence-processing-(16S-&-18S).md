@@ -222,3 +222,17 @@ qiime deblur denoise-other \
    --p-min-reads 1 \
    --output-dir deblur_output
 ```
+
+## 3. Filtering resultant table
+
+### 3.1 Summarize output table
+
+Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
+
+qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
+
+## 3.2 Filter out rare ASVs
+
+Based on the above summary visualization you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the above visualization, multiply it by 0.001, and round to the nearest integer.
+
+Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice)
