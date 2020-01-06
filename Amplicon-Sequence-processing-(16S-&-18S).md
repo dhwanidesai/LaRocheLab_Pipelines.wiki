@@ -249,4 +249,4 @@ Finally, you can make a new summary of the filtered abundance table:
 `qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza --o-visualization deblur_output/deblur_table_filt_summary.qzv`
 
 ## 3.3 Separate analysis of Chloroplast sequences using Phytoref
-At this point, the ASV table can be sub-setted to include only yhtr e Chloroplast/Cyanobacterial sequences, which can be further annotated with more resolution using the phytoref database as 
+At this point, the ASV table can be sub-setted to include only yhtr e Chloroplast/Cyanobacterial sequences, which can be further annotated with more resolution using the phytoref database as explained here.
