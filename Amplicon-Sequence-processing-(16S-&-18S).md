@@ -231,7 +231,7 @@ Once a denoising pipeline has been run you can summarize the output table with t
 
 `qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv`
 
-## 3.2 Filter out rare ASVs
+### 3.2 Filter out rare ASVs
 
 Based on the above summary visualization you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the above visualization, multiply it by 0.001, and round to the nearest integer.
 
@@ -248,5 +248,48 @@ Finally, you can make a new summary of the filtered abundance table:
 
 `qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza --o-visualization deblur_output/deblur_table_filt_summary.qzv`
 
-## 3.3 Separate analysis of Chloroplast sequences using Phytoref
-At this point, the ASV table can be sub-setted to include only yhtr e Chloroplast/Cyanobacterial sequences, which can be further annotated with more resolution using the phytoref database as [explained here](https://github.com/dhwanidesai/LaRocheLab_Pipelines/wiki/Cyanobacterial-Chloroplast-sequence-analysis)
+### 3.3 Separate analysis of Chloroplast sequences using Phytoref
+At this point, the ASV table can be sub-setted to include only the Chloroplast/Cyanobacterial sequences, which can be further annotated with more resolution using the phytoref database as [explained here](https://github.com/dhwanidesai/LaRocheLab_Pipelines/wiki/Cyanobacterial-Chloroplast-sequence-analysis)
+
+## 4A Build a quick de novo phylogenetic tree with FastTree
+
+### 4A.1 Making multiple-sequence alignment
+
+We'll need to make a multiple-sequence alignment of the ASVs before running FastTree. First, we'll make a folder for the output files. Then, We'll use MAFFT to make a de novo multiple-sequence alignment of the ASVs.
+```
+mkdir tree_out 
+qiime alignment mafft --i-sequences deblur_output/rep_seqs_filt.qza --p-n-threads 4 --o-alignment tree_out/rep_seqs_filt_aligned.qza
+```
+
+### 4A.2 Filtering multiple-sequence alignment
+
+Variable positions in the alignment need to be masked before FastTree is run, which can be done with this command:
+
+`qiime alignment mask --i-alignment tree_out/rep_seqs_filt_aligned.qza --o-masked-alignment tree_out/rep_seqs_filt_aligned_masked.qza`
+
+### 4A.3 Running FastTree
+
+Finally FastTree can be run on this masked multiple-sequence alignment:
+`qiime phylogeny fasttree --i-alignment tree_out/rep_seqs_filt_aligned_masked.qza --p-n-threads 4 --o-tree tree_out/rep_seqs_filt_aligned_masked_tree`
+
+### 4A.4 Add root to tree
+
+FastTree returns an unrooted tree. One basic way to add a root to a tree is to add it add it at the midpoint of the largest tip-to-tip distance in the tree, which is done with this command:
+
+`qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tree.qza --o-rooted-tree tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza`
+
+### 4A.5 Re-name file
+To keep this output filename consistent with the SOP you can simply make a copy of this output tree.
+
+`cp tree_out/rep_seqs_final_aligned_masked_tree_rooted.qza asvs-tree.qza`
+
+
+## 4B. Build tree with SEPP QIIME 2 plugin - placing sequences into a reference tree
+SEPP is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. For 16S data you can do this with q2-fragment-insertion using the below command:
+```
+qiime fragment-insertion sepp \
+   --i-representative-sequences deblur_output/rep_seqs_final.qza \
+   --o-tree asvs-tree.qza \
+   --o-placements insertion-placements.qza \
+   --p-threads $NCORES
+```
