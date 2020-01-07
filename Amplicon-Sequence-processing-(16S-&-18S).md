@@ -315,3 +315,19 @@ qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza 
 ```
 
 For some reason, the QIIME2 default in the above curves with the metadata file (which you can see in the visualization) is to not give you the option of seeing each sample's rarefaction curve individually (even though this is the default later on in stacked barplots!), only the "grouped" curves by each metadata type. As it can be quite important in data QC to see if you have inconsistent samples, we need to rerun the above command, but this time omitting the metadata file (use the same X for the maximum depth, as above.
+
+## 6. Assign taxonomy
+
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the scikit learn Python library and the SILVA database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the /home/shared/taxa_classifiers folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers for are:
+
+* Silva 16S Full Length - classifier_silva_132_99_16S_20.08.2019.qza
+* Silva 16S V4/V5 region - classifier_silva_132_99_16S_V4.V5_515F_926R_20.08.2019.qza
+* Silva 16S V6/V8 region targeting Archaea - classifier_silva_132_99_16S_V6.V8_A956F_A1401R_20.08.2019.qza
+* Silva 16S V6/V8 region targeting Bacteria - classifier_silva_132_99_16S_V6.V8_B969F_BA1406R_20.08.2019.qza
+* Silva 18S V4 region - classifier_silva_132_99_18S_V4_E572F_E1009R_20.08.2019.qza
+* PhytoRef Chloroplast/Cyanobacteria Full Length - classifier_phytoref_full-length-q2-2019.7-011019.qza
+* PhytoRef Chloroplast/Cyanobacteria V4/V5 region - classifier_phytoref_V4V5_515F_926R-q2-2019.7-011019.qza
+* PhytoRef Chloroplast/Cyanobacteria V6/V8 region - classifier_phytoref_V6V8_B969F_BA1406R-q2-2019.7-011019.qza
+* NifH Full Length - classifier_nifH-q2-2019.7-011019.qza
+
+`qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza --i-classifier /home/larochelabdhwani1/databases/Qiime2_classifiers/ --p-n-jobs 4 --output-dir taxa`
