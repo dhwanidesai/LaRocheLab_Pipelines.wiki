@@ -251,7 +251,7 @@ Finally, you can make a new summary of the filtered abundance table:
 ### 3.3 Separate analysis of Chloroplast sequences using Phytoref
 At this point, the ASV table can be sub-setted to include only the Chloroplast/Cyanobacterial sequences, which can be further annotated with more resolution using the phytoref database as [explained here](https://github.com/dhwanidesai/LaRocheLab_Pipelines/wiki/Cyanobacterial-Chloroplast-sequence-analysis)
 
-## 4A Build a quick de novo phylogenetic tree with FastTree
+## 4A. Build a quick de novo phylogenetic tree with FastTree
 
 ### 4A.1 Making multiple-sequence alignment
 
@@ -293,3 +293,25 @@ qiime fragment-insertion sepp \
    --o-placements insertion-placements.qza \
    --p-threads $NCORES
 ```
+
+You can specify custom reference files to place other amplicons, but the easiest approach for 18S and ITS data is to instead create a de novo tree as mentioned above.
+
+## 5.  Generate rarefaction
+
+ey quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above).
+
+```
+qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
+
+--p-max-depth 30452 \
+
+--p-steps 20 \
+
+--i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
+
+--m-metadata-file metadata.txt \
+
+--o-visualization rarefaction_curves.qzv
+```
+
+For some reason, the QIIME2 default in the above curves with the metadata file (which you can see in the visualization) is to not give you the option of seeing each sample's rarefaction curve individually (even though this is the default later on in stacked barplots!), only the "grouped" curves by each metadata type. As it can be quite important in data QC to see if you have inconsistent samples, we need to rerun the above command, but this time omitting the metadata file (use the same X for the maximum depth, as above.
