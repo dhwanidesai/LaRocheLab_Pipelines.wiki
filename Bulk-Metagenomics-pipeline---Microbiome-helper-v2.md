@@ -1,1 +1,2 @@
-# ds
+This pipeline is an addition to the Microbiome Helper workflows, for processing bulk metagenomic reads (without assembly) to generate stratified or unstratified Reads Per Kilobase per Million (RPKM)/Reads Per Kilobase per GenomeEquivalent (RPKG) tables for samples. The sample reads are mapped to a taxonomic database (RefSeq Complete genomes) using Kraken2 or MEGAN to get taxonomic classifications. The reads are also mapped to a functional database (either of RefSeq Complete protein, UniRef90 or COG). 
+# 
