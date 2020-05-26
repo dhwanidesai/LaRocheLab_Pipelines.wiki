@@ -21,8 +21,9 @@
 `ls -1 *.fa > genomes.txt`
 
 ## Prepare "samples.txt" as indicated at http://merenlab.org/data/2017_Delmont_et_al_HBDs/
-### Example
-### sample        r1      r2
-### ION_36_05M    ERR599143_1.fastq.gz,ERR598966_1.fastq.gz       ERR599143_2.fastq.gz,ERR598966_2.fastq.gz
-### ION_38_05M    ERR599158_1.fastq.gz,ERR599102_1.fastq.gz       ERR599158_2.fastq.gz,ERR599102_2.fastq.gz
-### ANE_150_05M   ERR599170_1.fastq.gz    ERR599170_2.fastq.gz
+> Example
+sample        r1      r2
+ION_36_05M    ERR599143_1.fastq.gz,ERR598966_1.fastq.gz       ERR599143_2.fastq.gz,ERR598966_2.fastq.gz
+ION_38_05M    ERR599158_1.fastq.gz,ERR599102_1.fastq.gz       ERR599158_2.fastq.gz,ERR599102_2.fastq.gz
+ANE_150_05M   ERR599170_1.fastq.gz    ERR599170_2.fastq.gz
+> 
