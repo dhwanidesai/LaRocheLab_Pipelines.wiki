@@ -7,6 +7,7 @@ The following programs need to be installed for using this workflow:
 * hmmer(version >= 3.1, http://hmmer.org/documentation.html)
 * Emboss (https://emboss.sourceforge.net/download/)
 * Perl (installed with BioPerl packages including Bio::SeqIO)
+* Krona Tools toolkit (optional, for visualizing Krona Charts, https://github.com/marbl/Krona/wiki)
 
 # Preparing the ASV sequences
 The ASV sequences need to be aligned to the multiple sequence alignment of the Kapili tree. We use the program hmmalign from the hmmer package for doing this. We converted the reference alignment from Kapili and Dekas into a hidden Markov model (hmm). The query seuences (nifH amplicon ASVs will be aligned to this hmm.
@@ -64,3 +65,20 @@ NOTE:- In case you get a "aborted (core dumped)" message on running epa-ng, it m
 
 # Assigning taxonomy to the placed sequences using gappa
 
+The next step is to assign the taxonomy to the placed sequences using Gappa:
+
+`
+gappa examine assign --jplace-path ArcticGeotraces-nifH-placement/epa_result.jplace --taxon-file ~/databases/kapili-data/kapili-ppit-reference-taxonomy-forGappa-edited.txt --ranks-string "phylum|class|order|family|genus|species" --krona --per-query-results --best-hit --file-prefix nifhQuery-gappaClassification --resolve-missing-paths --verbose --log-file logfile.txt --out-dir nifHQuery_classification
+`
+This will create output files in the folder called nifHQuery-classification. The output file *per_query.tsv will have the 6-level classification of each ASV placed in the tree.
+
+NOTE:- Again, in case you get a "aborted (core dumped)" message on running gappa, it might be becasue the output folder that you specified already exists and is non-empty. In that case you can re-run the gappa command with the --allow-file-overwriting option.
+
+# Convert taxonomy results to Krona charts for visualization
+
+The gappa classification can be converted to HTML Krona charts for and interactive visualization of the relative percentages of each level of taxonomy in the query sequences
+
+`
+ktImportText nifHQuery_classification/nifhQuery-gappaClassificationkrona.profile -o nifHQuery-gappaClassification-KronaChart.html
+`
+The resulting HTML file can be interactively viewed in a browser (e.g google-chrome)
