@@ -16,6 +16,7 @@ To align the query sequences to the Reference alignment:
 `
 hmmalign --mapali ~/databases/kapili-data/kapili-ppit-reference-ali.fasta --dna -o query-alignedToRef-withRef.stockholm ~/databases/kapili-data/kapili-ref-seq.hmm ArcticGEOTRACES_nifH_dna-sequences.fasta
 `
+
 The output file query-alignedToRef-withRef.stockholm contains the original alignment of the Kapili tree and the query sequence aligned  to this alignment in the Stockholm format. This needs to be converted to fasta and then the query alignment needs to be extracted from this file.
 
 To convert the stockholm format to fasta:
@@ -23,6 +24,7 @@ To convert the stockholm format to fasta:
 `
 seqret -sequence query-alignedToRef-withRef.stockholm -sformat1 stockholm -outseq query-alignedToRef-withRef-aln.fasta -osformat2 fasta
 `
+
 Next, the query sequences aligned to the Reference alignment need to be extracted to a separate file. For this we first need to get the sequence IDs for the ASV in to a text file
 
 `
@@ -35,6 +37,7 @@ Extract the query sequence alignment:
 `
 get-sequences-by-id.pl --idfile query-nifH-amplicon-ASV-ids.txt --seqfile query-alignedToRef-withRef-aln.fasta --out query-alignedToRef-only-aln.fasta
 `
+
 Extract the Reference sequence alignment:
 
 `get-sequences-by-id.pl --idfile ~/databases/kapili-data/kapili-refSeq-ids.txt --seqfile query-alignedToRef-withRef-aln.fasta --out RefSeq-alignedToHMM-aln.fasta
@@ -49,11 +52,13 @@ First make a directory to store the placement results:
 `
 mkdir ArcticGeotraces-nifH-placement
 `
+
 Then run epa-ng:
 
 `
 epa-ng --tree ~/databases/kapili-data/kapili-ppit-reference-tree-bifurcating.tre --ref-msa RefSeq-alignedToHMM-aln.fasta --query query-alignedToRef-only-aln.fasta --model ~/databases/kapili-data/kapiliReftree.raxml.bestModel --baseball-heur --filter-max 1 -T 20 --preserve-rooting on -w ArcticGeotraces-nifH-placement
 `
+
 NOTE:- In case you get a "aborted (core dumped)" message on running epa-ng, it might be becasue the output folder that you specified with -w argument already exists and is non-empty. In that case you can re-run the epa-ng command with the --redo option.
 
 
