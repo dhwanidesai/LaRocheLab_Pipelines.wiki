@@ -70,6 +70,7 @@ The next step is to assign the taxonomy to the placed sequences using Gappa:
 `
 gappa examine assign --jplace-path ArcticGeotraces-nifH-placement/epa_result.jplace --taxon-file ~/databases/kapili-data/kapili-ppit-reference-taxonomy-forGappa-edited.txt --ranks-string "phylum|class|order|family|genus|species" --krona --per-query-results --best-hit --file-prefix nifhQuery-gappaClassification --resolve-missing-paths --verbose --log-file logfile.txt --out-dir nifHQuery_classification
 `
+
 This will create output files in the folder called nifHQuery-classification. The output file *per_query.tsv will have the 6-level classification of each ASV placed in the tree.
 
 NOTE:- Again, in case you get a "aborted (core dumped)" message on running gappa, it might be becasue the output folder that you specified already exists and is non-empty. In that case you can re-run the gappa command with the --allow-file-overwriting option.
@@ -81,4 +82,5 @@ The gappa classification can be converted to HTML Krona charts for and interacti
 `
 ktImportText nifHQuery_classification/nifhQuery-gappaClassificationkrona.profile -o nifHQuery-gappaClassification-KronaChart.html
 `
+
 The resulting HTML file can be interactively viewed in a browser (e.g google-chrome)
