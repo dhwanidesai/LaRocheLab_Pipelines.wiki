@@ -62,6 +62,9 @@ epa-ng --tree ~/databases/kapili-data/kapili-ppit-reference-tree-bifurcating.tre
 
 NOTE:- In case you get a "aborted (core dumped)" message on running epa-ng, it might be becasue the output folder that you specified with -w argument already exists and is non-empty. In that case you can re-run the epa-ng command with the --redo option.
 
+//NOTE:- epa-ng crashes with "segmentation fault (core dumped)":
+The reason could be that there are too many query sequences. In this case you could use the following script to break up your input ...//
+
 
 # Assigning taxonomy to the placed sequences using gappa
 
