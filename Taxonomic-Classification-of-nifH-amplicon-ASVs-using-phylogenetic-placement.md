@@ -41,8 +41,8 @@ get-sequences-by-id.pl --idfile query-nifH-amplicon-ASV-ids.txt --seqfile query-
 
 Extract the Reference sequence alignment:
 
-`get-sequences-by-id.pl --idfile ~/databases/kapili-data/kapili-refSeq-ids.txt --seqfile query-alignedToRef-withRef-aln.fasta --out RefSeq-alignedToHMM-aln.fasta
-
+`
+get-sequences-by-id.pl --idfile ~/databases/kapili-data/kapili-refSeq-ids.txt --seqfile query-alignedToRef-withRef-aln.fasta --out RefSeq-alignedToHMM-aln.fasta
 `
 
 # Placing the query sequences into the Kapili and Dekas phylogenetic tree
