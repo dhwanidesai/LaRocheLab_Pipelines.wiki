@@ -25,4 +25,6 @@
   to estimate genome level taxonomy. If you are not sure how it should look like in your methods sections, anvi'o developers will be happy to help you if you
   can't find any published example to get inspiration.
 ## Pre-prep
-This workflow assumes that the raw reads are in a 
+This workflow assumes that the raw reads are in a folder called raw_data. Before we start we need to generate two text files:
+1. A file to identify the sample tags for each and the paths to where the input files are located
+2. A file indicating the number of co-assembly categories of samples, i.e a set of group tags, for co-assembling the samples based on geographical similarity, or any other treatment etc; the sample sequence files have to be renamed to include the group tag as the first part of the file name
