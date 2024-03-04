@@ -30,8 +30,11 @@ This workflow assumes that the raw reads are in a folder called raw_data. Before
 
 `
 sample	r1	r2
+
 Hartz-ModK-HP-S14	concat_data/ModK-HP-S14-Meta_S41_R1.fastq.gz	concat_data/ModK-HP-S14-Meta_S41_R2.fastq.gz
+
 Hartz-ModK-HP-S4	concat_data/ModK-HP-S4-Meta_S43_R1.fastq.gz	concat_data/ModK-HP-S4-Meta_S43_R2.fastq.gz
+
 McNutts-ModK-SH-S16	concat_data/ModK-SH-S16-Meta_S44_R1.fastq.gz	concat_data/ModK-SH-S16-Meta_S44_R2.fastq.gz
 `
 
