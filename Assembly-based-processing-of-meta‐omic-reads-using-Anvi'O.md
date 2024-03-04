@@ -1,4 +1,4 @@
-# Prerequisites/Preparation
+> # Prerequisites/Preparation
 ## Programs installed
 * Anvi'O - Anvi’o Tutorial: https://merenlab.org/data/tara-oceans-mags/ 
 * illumina-utils library v1. . (Eren et al., 2013); iu-filter-quality-minoche: Minoche et al. (Minoche et al., 2011)
@@ -26,16 +26,14 @@
   can't find any published example to get inspiration.
 ## Pre-prep
 This workflow assumes that the raw reads are in a folder called raw_data. Before we start we need to generate two text files:
-1. A file to identify the sample tags for each and the paths to where the input files are located
+1. A tab-delimited file to identify the sample tags for each and the paths to where the input files are located
 
-`
+```
 sample	r1	r2
-
 Hartz-ModK-HP-S14	concat_data/ModK-HP-S14-Meta_S41_R1.fastq.gz	concat_data/ModK-HP-S14-Meta_S41_R2.fastq.gz
-
 Hartz-ModK-HP-S4	concat_data/ModK-HP-S4-Meta_S43_R1.fastq.gz	concat_data/ModK-HP-S4-Meta_S43_R2.fastq.gz
-
 McNutts-ModK-SH-S16	concat_data/ModK-SH-S16-Meta_S44_R1.fastq.gz	concat_data/ModK-SH-S16-Meta_S44_R2.fastq.gz
-`
+```
+
 
 2. A file indicating the number of co-assembly categories of samples, i.e a set of group tags, for co-assembling the samples based on geographical similarity, or any other treatment etc; the sample sequence files have to be renamed to include the group tag as the first part of the file name
