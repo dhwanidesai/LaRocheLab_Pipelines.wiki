@@ -26,7 +26,7 @@
   can't find any published example to get inspiration.
 ## Pre-prep
 This workflow assumes that the raw reads are in a folder called raw_data. Before we start we need to generate two text files:
-1. A tab-delimited file to identify the sample tags for each and the paths to where the input files are located
+1. A tab-delimited file (samples.txt) to identify the sample tags for each and the paths to where the input files are located
 
 ```
 sample	r1	r2
@@ -36,4 +36,31 @@ McNutts-ModK-SH-S16	concat_data/ModK-SH-S16-Meta_S44_R1.fastq.gz	concat_data/Mod
 ```
 
 
-2. A file indicating the number of co-assembly categories of samples, i.e a set of group tags, for co-assembling the samples based on geographical similarity, or any other treatment etc; the sample sequence files have to be renamed to include the group tag as the first part of the file name
+2. A file (sets.txt) indicating the number of co-assembly categories of samples, i.e a set of group tags, for co-assembling the samples based on geographical similarity, or any other treatment etc; the sample sequence files have to be renamed to include the group tag as the first part of the file name. For example, following is a "sets" file from a dataset containing metaG samples from the Atlantic shelf and Bedford Basin, collected in Spring and Fall, from Open Ocean and Coastal locations
+```
+AZCF
+AZCS
+AZOF
+AZOS
+BB16
+```
+## Quality-filtering of raw reads
+This step uses the illumina-utils program. In the first step, configuration files are generated for each sample specified in the "samples.txt" file, and subsequently, the script `qual-filter-reads-iu.sh` is used to apply the Minoche et al. (2011) filtering parameters.
+```
+iu-gen-configs samples.txt
+
+bash qual-filter-reads-iu.sh
+```
+This will result in cleaned up, paired files for each sample ending in the Suffix *QUALITY_PASSED_R1.fastq and *QUALITY_PASSED_R2.fastq.
+
+The contents of the script `qual-filter-reads-iu.sh` can be examined by using the cat command
+```
+(base) dhwani@vulcan:~/$ cat qual-filter-reads-iu.sh 
+for sample in `awk '{print $1}' samples.txt`
+do
+    if [ "$sample" == "sample" ]; then continue; fi
+    echo "iu-filter-quality-minoche $sample.ini --ignore-deflines"
+    iu-filter-quality-minoche $sample.ini --ignore-deflines
+done
+
+```
