@@ -45,15 +45,17 @@ AZOS
 BB16
 ```
 ## Quality-filtering of raw reads
-This step uses the illumina-utils program. In the first step, configuration files are generated for each sample specified in the "samples.txt" file, and subsequently, the script `qual-filter-reads-iu.sh` is used to apply the Minoche et al. (2011) filtering parameters.
+This step uses the illumina-utils program. In the first step, configuration files are generated for each sample specified in the "samples.txt" file, 
 ```
 iu-gen-configs samples.txt
-
+```
+and subsequently, the script `qual-filter-reads-iu.sh` is used to apply the Minoche et al. (2011) filtering parameters.
+```
 bash qual-filter-reads-iu.sh
 ```
 This will result in cleaned up, paired files for each sample ending in the Suffix *QUALITY_PASSED_R1.fastq and *QUALITY_PASSED_R2.fastq.
 
-The contents of the script `qual-filter-reads-iu.sh` can be examined by using the cat command
+The contents of the script `qual-filter-reads-iu.sh` can be examined by using the `cat` command
 ```
 (base) dhwani@vulcan:~/$ cat qual-filter-reads-iu.sh 
 for sample in `awk '{print $1}' samples.txt`
