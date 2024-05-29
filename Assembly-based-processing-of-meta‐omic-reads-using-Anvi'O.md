@@ -66,3 +66,27 @@ do
 done
 
 ```
+
+## Co-assembling metagenomic sets
+The samples will be grouped according to the groups mentioned in the "sets.txt" file and co-assembled using `megahit`. The rationale is that samples from a similar environment or similar treatment will have similar microbial communities and merging such samples increases the depth and coverage of sequencing. This step can be run using the script `assemble-MG-sets-megahit.sh`
+
+```
+bash assemble-MG-sets-megahit.sh
+```
+The contents of the script `assemble-MG-sets-megahit.sh` can be examined by using the `cat` command
+```
+(base) dhwani@vulcan:~/$ cat assemble-MG-sets-megahit.sh 
+for SET in `cat sets.txt`
+do
+     R1Files=`ls -1 $SET*-QUALITY_PASSED_R1.fastq|awk -vORS=, '{print $1}'|sed 's/,$//g'`
+     R2Files=`ls -1 $SET*-QUALITY_PASSED_R2.fastq|awk -vORS=, '{print $1}'|sed 's/,$//g'`
+     echo $R1Files
+     echo $R2Files
+
+     echo "megahit -1 $R1Files -2 $R2Files --min-contig-len 1000 -o $SET-RAW-assembly --num-cpu-threads 40"
+     megahit -1 $R1Files -2 $R2Files --min-contig-len 1000 -o $SET-RAW-assembly --num-cpu-threads 40
+done
+```
+
+
+
