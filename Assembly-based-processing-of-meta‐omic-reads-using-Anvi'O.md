@@ -88,5 +88,26 @@ do
 done
 ```
 
+## Binning MAGs
+This stage consists of many different steps, each of which will be described in the following sections. Briefly, first the contigs assembled from each co-assembly group, are converted to Anvi'O databases, after which each contig in each database is organized (in terms of genes/ORFs called) and annotated through a series of steps. Finally, the reads from all samples are mapped back onto the contigs and an Anvi'O profiles database is generated, which has information about the co-occurrence profiles of each of the contigs (based on the number of reads from each sample that map to the contigs)
 
+### Generating anvi’o contigs databases for each metagenomic set
+Running this script creates the Anvi'O databases from the contigs assembled from each co-assembly group
+```
+bash generate-contigs-database-anvio.sh
+```
+This script first reformats the contigs file to standardize the contig IDs etc and then generates the databases
+You can examine the contents of the script using the `cat' command
+```
+(base) dhwani@vulcan:~/$ cat generate-contigs-database-anvio.sh 
+for SET in `cat sets.txt`
+do
+    echo $SET-RAW-assembly/$SET-RAW.fa
+    echo $SET.fa
+    anvi-script-reformat-fasta $SET-RAW-assembly/$SET-RAW.fa --min-len 1000 --simplify-names -o $SET.fa
+    anvi-gen-contigs-database -f $SET.fa -o $SET-CONTIGS.db -n $SET-MG
+done
+```
 
+### Identifying single-copy core genes
+The next step is identifying single-copy core genes 
