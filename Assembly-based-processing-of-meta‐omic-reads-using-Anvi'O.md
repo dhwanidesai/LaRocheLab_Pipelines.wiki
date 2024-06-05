@@ -110,4 +110,17 @@ done
 ```
 
 ### Identifying single-copy core genes
-The next step is identifying single-copy core genes 
+The next step is identifying single-copy core genes which are supposed to be present in exactly one copy in almost all organisms in a given domain. Anvi'O annotates these single-copy core genes using a default set of hidden Markov models (HMMs) for these genes. The SCGs can be annotated in the contigs using the following script:
+```
+bash identify-single-copy-core-genes-anvio.sh
+```
+
+To look at the script use the `cat` command:
+```
+(base) dhwani@vulcan:~/$ cat identify-single-copy-core-genes-anvio.sh
+
+for SET in `cat sets.txt`
+do
+    anvi-run-hmms -c $SET-CONTIGS.db --num-threads 40 --just-do-it
+done
+```
